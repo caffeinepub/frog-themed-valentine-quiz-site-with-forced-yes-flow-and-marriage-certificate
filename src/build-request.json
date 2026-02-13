@@ -1,0 +1,54 @@
+{
+  "kind": "build_request",
+  "title": "Remove quiz question editor and keep existing quiz questions",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "text": "Remove the in-app quiz question editor step (the \"quiz-builder\" step) so the user can no longer add, edit, or remove quiz questions in the UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "remove the edi questions part n keep the qs i already entered"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The quiz builder UI (edit fields, add question input, add/remove buttons) is no longer accessible anywhere in the app.",
+        "The app step flow no longer includes a 'quiz-builder' step; after submitting the details form, the app proceeds directly to the quiz step."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Keep and use the existing quiz questions as a fixed question set for the quiz, and preserve any previously entered custom questions by loading/saving the quiz question list in browser storage (so users keep the questions they already entered even after refresh/redeploy), while still showing no UI to edit them.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "keep the qs i already entered"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On first load (no stored questions), the quiz uses the current default questions already present in the code.",
+        "If a user previously created/edited questions (from earlier versions) and they exist in browser storage, the app loads and uses those questions for the quiz without showing any edit UI.",
+        "Quiz answering and the certificate 'Quiz Responses' section continue to work using the loaded fixed question list."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend immutable paths must not be modified: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "Do not add any backend dependencies; backend/main.mo should remain unused unless required by the change."
+  ],
+  "nonGoals": [
+    "Do not add a new quiz editing UI to replace the removed quiz builder.",
+    "Do not introduce Internet Identity login requirements or any backend persistence for quiz questions."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

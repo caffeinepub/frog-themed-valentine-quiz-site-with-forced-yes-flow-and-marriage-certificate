@@ -1,0 +1,43 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Remove quiz builder UI and persist fixed quiz questions via browser storage",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "summary": "Remove the quiz-builder step and all in-app UI that allows adding/editing/removing quiz questions; proceed directly from details to quiz.",
+      "acceptanceCriteria": [
+        "The quiz builder UI (edit fields, add question input, add/remove buttons) is no longer accessible anywhere in the app.",
+        "The app step flow no longer includes a 'quiz-builder' step; after submitting the details form, the app proceeds directly to the quiz step."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Remove the 'quiz-builder' step from the Step union and step rendering, delete all quiz editing handlers/state (newQuestion, addQuestion/removeQuestion/updateQuestion, and related imports/icons), and update the details submission flow to navigate directly to the quiz step (resetting quiz progress such as currentQuestionIndex as needed)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Load a previously saved quiz question list from browser storage (if present) and otherwise use the existing default questions, with no editing UI; keep quiz and certificate responses working with the loaded question set.",
+      "acceptanceCriteria": [
+        "On first load (no stored questions), the quiz uses the current default questions already present in the code.",
+        "If a user previously created/edited questions (from earlier versions) and they exist in browser storage, the app loads and uses those questions for the quiz without showing any edit UI.",
+        "Quiz answering and the certificate 'Quiz Responses' section continue to work using the loaded fixed question list."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQuizQuestionsStorage.ts",
+          "operation": "create",
+          "description": "Create a small React hook that reads the quiz question list from browser storage on initial load and falls back to the in-code default questions when nothing is stored; also saves the loaded question list back to browser storage to preserve previously entered custom questions across refresh/redeploy. Ensure answers are treated as runtime-only (not required to be persisted) so the quiz starts clean each run."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Use the new browser-storage hook to initialize the fixed quizQuestions list (default questions when no stored data; stored list when present), keep quiz answering behavior updating answers in-memory, and ensure the certificate 'Quiz Responses' section continues to render based on the same loaded fixed question list."
+        }
+      ]
+    }
+  ]
+}

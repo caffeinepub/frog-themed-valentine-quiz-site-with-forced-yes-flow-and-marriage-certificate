@@ -1,0 +1,16 @@
+{
+  "backend/main.mo": "Empty Motoko actor placeholder with no backend logic.",
+  "feature_evidence.json": "Feature evidence metadata listing implemented features and related files, components, and tests.",
+  "frontend-file-summaries.txt": "Text file containing prewritten summaries for several frontend source files.",
+  "frontend/index.css": "Tailwind base stylesheet defining color variables and theme tokens for light and dark modes.",
+  "frontend/index.html": "HTML entry point that loads the React app via main.tsx.",
+  "frontend/src/App.tsx": "Main React component managing the multi-step Valentine flow and quiz using stored questions.",
+  "frontend/src/hooks/useActor.ts": "React hook creating and updating an authenticated or anonymous backend actor based on Internet Identity.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Context and hooks for managing Internet Identity authentication state and login flow.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder export indicating no backend queries are used.",
+  "frontend/src/hooks/useQuizQuestionsStorage.ts": "Hook that loads quiz questions from localStorage, resets answers each run, and persists custom questions.",
+  "frontend/src/index.css": "Tailwind base styles with pastel-themed color variables and font settings for light and dark modes.",
+  "frontend/src/main.tsx": "App entry file mounting React with QueryClient and InternetIdentityProvider.",
+  "frontend/tailwind.config.js": "Configures Tailwind with plugins, custom colors using CSS vars, extended animations, fonts, shadows, and container settings for the frontend theme.",
+  "project_state.json": "Tracks the Valentine web app’s current requirements, flow, visual rules, and known issues, including forced-yes logic and the marriage certificate behavior."
+}

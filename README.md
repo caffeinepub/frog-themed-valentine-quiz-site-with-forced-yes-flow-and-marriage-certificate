@@ -1,2 +1,3 @@
-# frog-themed-valentine-quiz-site-with-forced-yes-flow-and-marriage-certificate
-Exported from Caffeine project: Frog-themed Valentine quiz site with forced-yes flow and marriage certificate
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

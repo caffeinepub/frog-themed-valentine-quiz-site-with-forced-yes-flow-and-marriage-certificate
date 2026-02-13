@@ -1,0 +1,7 @@
+{
+  "frontend/src/App.tsx": "Main application component implementing a multi-step Valentine flow (valentine prompt, details form, quiz runner, marriage certificate) with cute pastel design, forced-yes behavior, single intro frog visual on first step only, and quiz questions loaded from browser storage with no editing UI.",
+  "frontend/src/index.css": "Global styles defining a cute pastel OKLCH color system (soft pinks, lavenders, and mint) for both light and dark modes, with custom Google Fonts (Quicksand, Nunito) for a friendly aesthetic.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with cute pastel color palette, soft shadows, rounded corners, and custom font families (Quicksand, Nunito) to support the Valentine aesthetic.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file for React Query hooks (no backend queries needed as all state is client-side).",
+  "frontend/src/hooks/useQuizQuestionsStorage.ts": "React hook that loads quiz questions from browser storage (falling back to default questions) and persists the question structure across sessions while clearing answers on each load."
+}

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Build a Valentine web page where the boyfriend enters details, answers a custom quiz, and must choose a 'yes' option before viewing a marriage certificate that includes the name Spandana Nair; attempts to select 'no' trigger playful forced-yes messages. Visuals should use a cute aesthetic color theme (not red/black) and include just one cute frog at the beginning (remove extra frogs/pattern-heavy frog visuals).",
+  "architectural_notes": [
+    "Single-page interactive Valentine flow: details -> quiz -> valentine choice -> certificate reveal.",
+    "Update visual direction: cute aesthetic palette (no black/red), and only a single cute frog shown at the beginning (avoid repeated frog/pattern visuals).",
+    "Forced-yes denial UX update: do not present \"u have no choice\" as an option when \"hell nah\" is clicked; keep only the remaining denial messaging/flow.",
+    "Quiz step change: remove the creator-facing quiz question editing UI; quiz should run using the already-entered/pre-set questions."
+  ],
+  "known_issues": [
+    "Build/deploy pipeline hit an internal configuration error (Caffeine) when attempting to rebuild with the updated theme."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-valentine-flow-that-starts-with-a-prompt-will-you-be-my-valentine-and-shows-exactly-three-clickable-options-yes-obviously-and-hell-nah",
+      "title": "Create a single-page Valentine flow that starts with a prompt: \"Will you be my valentine\" and shows exactly three clickable options: \"yes\", \"obviously\", and \"hell nah\".",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-forced-yes-behavior-for-the-hell-nah-option-the-user-must-not-be-able-to-progress-with-hell-nah-instead-show-denial-messaging-that-includes-both-of-these-exact-strings-at-the-appropriate-moments-u-have-no-choice-and-gurl-u-got-no-choice-go-choose-yes-before-i-bite-yo-ass",
+      "title": "Implement forced-yes behavior for the \"hell nah\" option: the user must not be able to progress with \"hell nah\"; instead show denial messaging that includes both of these exact strings at the appropriate moments: \"u have no choice\" and \"gurl u got no choice, go choose yes before i bite yo ass\".",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-boyfriend-details-step-that-collects-at-minimum-his-name-and-any-other-basic-details-needed-for-the-certificate-keep-the-form-simple-and-clearly-labeled-validate-required-fields-before-allowing-the-quiz-to-start",
+      "title": "Add a \"Boyfriend details\" step that collects at minimum: his name and any other basic details needed for the certificate (keep the form simple and clearly labeled). Validate required fields before allowing the quiz to start.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-small-quiz-step-after-details-entry-provide-an-in-app-way-for-the-creator-the-user-to-write-edit-the-quiz-questions-e-g-an-editable-list-and-then-run-the-quiz-using-those-questions",
+      "title": "Add a small quiz step after details entry. Provide an in-app way for the creator (the user) to write/edit the quiz questions (e.g., an editable list) and then run the quiz using those questions.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-acceptance-yes-or-obviously-display-a-marriage-certificate-view-not-a-declaration-of-love-the-certificate-must-include-the-creator-name-exactly-as-spandana-nair-and-include-the-boyfriend-s-entered-name-details",
+      "title": "After acceptance (\"yes\" or \"obviously\"), display a marriage certificate view (not a declaration of love). The certificate must include the creator name exactly as: \"Spandana Nair\", and include the boyfriend’s entered name/details.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-consistent-frog-inspired-visual-theme-across-all-steps-using-a-black-and-red-palette-with-cohesive-typography-buttons-and-layout-avoid-blue-purple",
+      "title": "Apply a consistent frog-inspired visual theme across all steps using a black and red palette, with cohesive typography, buttons, and layout (avoid blue/purple).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-generated-frog-certificate-images-as-static-frontend-assets-under-frontend-public-assets-generated-and-render-them-in-the-ui-do-not-serve-images-from-the-backend",
+      "title": "Add the generated frog/certificate images as static frontend assets under frontend/public/assets/generated and render them in the UI (do not serve images from the backend).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-black-red-frog-theme-styling-with-a-cute-aesthetic-color-theme-applied-consistently-across-all-steps-valentine-prompt-details-quiz-builder-quiz-certificate-update-the-global-design-tokens-so-primary-accent-states-are-no-longer-red-black-and-update-component-classnames-that-explicitly-force-red-destructive-styling-to-use-the-new-theme-tokens",
+      "title": "Replace the current black/red frog theme styling with a cute aesthetic color theme applied consistently across all steps (valentine prompt, details, quiz builder, quiz, certificate). Update the global design tokens so primary/accent states are no longer red/black, and update component classNames that explicitly force red/\"destructive\" styling to use the new theme tokens.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-extra-frog-visuals-and-frog-pattern-heavy-backgrounds-throughout-the-flow-and-ensure-there-is-only-one-cute-frog-shown-at-the-very-beginning-of-the-experience-the-initial-valentine-prompt-step-this-includes-removing-the-frog-pattern-background-layer-and-removing-frog-mascot-images-from-later-steps-header-certificate-etc",
+      "title": "Remove extra frog visuals and frog-pattern-heavy backgrounds throughout the flow, and ensure there is only one cute frog shown at the very beginning of the experience (the initial Valentine prompt step). This includes removing the frog-pattern background layer and removing frog mascot images from later steps (header/certificate/etc.).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-add-new-cute-aesthetic-static-images-non-frog-pattern-background-updated-certificate-frame-and-a-single-cute-frog-illustration-under-frontend-public-assets-generated-and-update-the-ui-to-reference-the-new-assets-instead-of-the-existing-frog-pattern-certificate-assets",
+      "title": "Generate and add new cute aesthetic static images (non-frog-pattern background, updated certificate frame, and a single cute frog illustration) under `frontend/public/assets/generated`, and update the UI to reference the new assets instead of the existing frog-pattern/certificate assets.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-valentine-prompt-step-so-that-when-the-user-clicks-hell-nah-the-ui-no-longer-shows-the-denial-option-message-u-have-no-choice-the-forced-yes-behavior-must-remain-the-user-still-cannot-progress-by-choosing-hell-nah-but-only-the-remaining-denial-message-should-be-shown-gurl-u-got-no-choice-go-choose-yes-before-i-bite-yo-ass",
+      "title": "Update the Valentine prompt step so that when the user clicks \"hell nah\", the UI no longer shows the denial option/message \"u have no choice\". The forced-yes behavior must remain (the user still cannot progress by choosing \"hell nah\"), but only the remaining denial message should be shown: \"gurl u got no choice, go choose yes before i bite yo ass\".",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-in-app-quiz-question-editor-step-the-quiz-builder-step-so-the-user-can-no-longer-add-edit-or-remove-quiz-questions-in-the-ui",
+      "title": "Remove the in-app quiz question editor step (the \"quiz-builder\" step) so the user can no longer add, edit, or remove quiz questions in the UI.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-keep-and-use-the-existing-quiz-questions-as-a-fixed-question-set-for-the-quiz-and-preserve-any-previously-entered-custom-questions-by-loading-saving-the-quiz-question-list-in-browser-storage-so-users-keep-the-questions-they-already-entered-even-after-refresh-redeploy-while-still-showing-no-ui-to-edit-them",
+      "title": "Keep and use the existing quiz questions as a fixed question set for the quiz, and preserve any previously entered custom questions by loading/saving the quiz question list in browser storage (so users keep the questions they already entered even after refresh/redeploy), while still showing no UI to edit them.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Valentine prompt with 3 options (yes/obviously/hell nah) and forced-yes behavior with custom messages when selecting 'hell nah'",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Collect boyfriend details via form before/with the Valentine flow",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Support a small custom quiz with user-provided questions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "After accepting, display a marriage certificate including the name \"Spandana Nair\"",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Switch site styling from black/red frog theme to a cute aesthetic color theme; use only one cute frog at the beginning and remove extra frog visuals/patterns",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Update forced-yes behavior: when clicking \"hell nah\", remove the \"u have no choice\" option/message and do not show it as a selectable option",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Remove the in-app quiz question editor UI and keep/use the questions already entered (pre-set questions only)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Frog-themed Valentine quiz site with forced-yes flow and marriage certificate",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

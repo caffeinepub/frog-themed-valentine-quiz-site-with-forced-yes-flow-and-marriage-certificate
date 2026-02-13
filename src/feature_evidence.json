@@ -1,0 +1,42 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-remove-the-in-app-quiz-question-editor-step-the-quiz-builder-step-so-the-user-can-no-longer-add-edit-or-remove-quiz-questions-in-the-ui",
+      "featureTitle": "Remove the in-app quiz question editor step (the \"quiz-builder\" step) so the user can no longer add, edit, or remove quiz questions in the UI.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-keep-and-use-the-existing-quiz-questions-as-a-fixed-question-set-for-the-quiz-and-preserve-any-previously-entered-custom-questions-by-loading-saving-the-quiz-question-list-in-browser-storage-so-users-keep-the-questions-they-already-entered-even-after-refresh-redeploy-while-still-showing-no-ui-to-edit-them",
+      "featureTitle": "Keep and use the existing quiz questions as a fixed question set for the quiz, and preserve any previously entered custom questions by loading/saving the quiz question list in browser storage (so users keep the questions they already entered even after refresh/redeploy), while still showing no UI to edit them.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useQuizQuestionsStorage.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
